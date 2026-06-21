@@ -1,0 +1,21 @@
+name: esp32_student_app
+description: ESP32 Cyber Dashboard
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  animate_do: ^4.2.0
+  flutter:
+    sdk: flutter
+
+  http: ^1.6.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/space_bg.png
