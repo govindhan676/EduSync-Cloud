@@ -1,0 +1,109 @@
+#include <WiFi.h>
+#include <WiFiClientSecure.h>
+
+const char* ssid = "YOUR_ssid_name";
+const char* password = "YOUR_ssid_password";
+
+const char* host = "io.adafruit.com";
+const int httpsPort = 443;
+
+const char* username = "UPI_payments1";
+const char* aioKey = "YOUR_AIO_KEY";
+
+WiFiClientSecure client;
+
+struct Student
+{
+  String id;
+  String name;
+  String dept;
+  String phone;
+};
+
+Student students[5] =
+{
+  {"101", "Govindhan", "ECE", "9080997576"},
+  {"102", "Ammu",      "IT",  "9489286732"},
+  {"103", "Kaviya",    "CSE", "9876543210"},
+  {"104", "Manju",     "ECE", "8765432109"},
+  {"105", "Santhiya",  "EEE", "7654321098"}
+};
+
+void uploadStudent(Student s)
+{
+  if (!client.connect(host, httpsPort))
+  {
+    Serial.println("Connection Failed");
+    return;
+  }
+
+  String value =
+      s.id + "|" +
+      s.name + "|" +
+      s.dept + "|" +
+      s.phone;
+
+  String payload =
+      "{\"value\":\"" + value + "\"}";
+
+  String url =
+      "/api/v2/" +
+      String(username) +
+      "/feeds/esp001-data/data";
+
+  String request =
+      "POST " + url + " HTTP/1.1\r\n" +
+      "Host: io.adafruit.com\r\n" +
+      "X-AIO-Key: " + String(aioKey) + "\r\n" +
+      "Content-Type: application/json\r\n" +
+      "Content-Length: " + String(payload.length()) + "\r\n" +
+      "Connection: close\r\n\r\n" +
+      payload;
+
+  client.print(request);
+
+  Serial.println("--------------------------------");
+  Serial.println("Uploaded:");
+  Serial.println(value);
+
+  delay(2000);
+
+  while (client.available())
+  {
+    Serial.write(client.read());
+  }
+
+  client.stop();
+}
+
+void setup()
+{
+  Serial.begin(115200);
+
+  WiFi.begin(ssid, password);
+
+  Serial.print("Connecting WiFi");
+
+  while (WiFi.status() != WL_CONNECTED)
+  {
+    delay(500);
+    Serial.print(".");
+  }
+
+  Serial.println();
+  Serial.println("WiFi Connected");
+
+  client.setInsecure();
+
+  for (int i = 0; i < 5; i++)
+  {
+    uploadStudent(students[i]);
+    delay(3000);
+  }
+
+  Serial.println("All Records Uploaded");
+}
+
+void loop()
+{
+}
