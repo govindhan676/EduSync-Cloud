@@ -22,8 +22,8 @@ struct Student
 
 Student students[5] =
 {
-  {"101", "Govindhan", "ECE", "9080997576"},
-  {"102", "Ammu",      "IT",  "9489286732"},
+  {"101", "Govindhan", "ECE", "1234567890"},
+  {"102", "Ammu",      "IT",  "8456213579"},
   {"103", "Kaviya",    "CSE", "9876543210"},
   {"104", "Manju",     "ECE", "8765432109"},
   {"105", "Santhiya",  "EEE", "7654321098"}
